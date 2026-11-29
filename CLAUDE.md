@@ -63,14 +63,17 @@ All four targets below are in the **project root**. Never edit the global `~/.cl
 
 ## Current status
 
-**The app runs on Neon.** Phase 1 of the migration landed 2026-07-04: the data layer is Drizzle + Neon serverless (schema in `src/lib/db/schema.ts`, applied via `npx drizzle-kit push`, seeded via `node scripts/db-seed.mjs` — 55 sources). Verified end-to-end locally against the live Neon DB: login → create trip → AI generation (2-day Rome test, QA passed) → itinerary render → delete with cascade. The port also fixed a pile of long-broken column/path mismatches (see the 978f124 commit message) and stubbed 5 routes built for the retired relational model as explicit 501s. Supabase is fully out of the code; the old Supabase project can be deleted. **Generation now runs on claude-opus-4-8** (2026-07-22) after the 120s route cap turned out to be a self-imposed holdover, not a Vercel limit — Hobby allows 300s. **Hosting stays on Vercel**; the NAS move is deferred, since escaping that timeout was its main driver (see DECISIONS.md).
+**Paused 2026-11-29: trip planning now lives in the tour-guide skill, not this app.** For personal and family use the skill (Claude Code on the Mac, with live web research and verification) beats a one-shot generation, so the app's best ideas were moved into it — see DECISIONS.md. The app stays deployed on Vercel, untouched, in case it's revisited. The skill's master copy is the OneDrive Skills folder (`Claude Cowork/Skills/tour-guide`, private repo `kleinhendler-prog/tour-guide`); its design and plan live here in `docs/superpowers/` (2026-11-29).
+
+**Background (state when paused): the app runs on Neon.** Phase 1 of the migration landed 2026-07-04: the data layer is Drizzle + Neon serverless (schema in `src/lib/db/schema.ts`, applied via `npx drizzle-kit push`, seeded via `node scripts/db-seed.mjs` — 55 sources). Verified end-to-end locally against the live Neon DB: login → create trip → AI generation (2-day Rome test, QA passed) → itinerary render → delete with cascade. The port also fixed a pile of long-broken column/path mismatches (see the 978f124 commit message) and stubbed 5 routes built for the retired relational model as explicit 501s. Supabase is fully out of the code; the old Supabase project can be deleted. **Generation now runs on claude-opus-4-8** (2026-07-22) after the 120s route cap turned out to be a self-imposed holdover, not a Vercel limit — Hobby allows 300s. **Hosting stays on Vercel**; the NAS move is deferred, since escaping that timeout was its main driver (see DECISIONS.md).
 
 ---
 
 ## Where we left off
 
-- **Last worked on:** (2026-07-22) Re-examined the NAS decision and found its main justification didn't hold: the 120s generate-route cap was self-imposed, not Vercel's limit. Raised it to 300s and moved generation to claude-opus-4-8 (commit 7104d9c) — which also required removing `temperature` (rejected by adaptive-thinking models), lifting a hidden 90s client-side timeout, switching to streaming, and making retries budget-aware. Verified against the live API, not just typecheck.
-- **Next up:** Generate a real trip in the app and judge whether itinerary quality actually improved — that's the point of the change and only Eyal can call it. User cleanup still open: remove the 6 old Supabase env vars from Vercel and delete the old Supabase project.
+- **Last worked on:** (2026-11-29/30) Compared this app with the tour-guide skill for personal use, decided to move trip planning into the skill, and built the upgrade there (phone page, where to stay, mixed trips, must-see/optional stops, nearby finds, kid stories, richer profile, post-trip debrief). Work and tests live in the skill's own repo; this repo only holds the design, plan and decision.
+- **Next up (in the skill, not here):** a practice trip end to end, a debrief of the Sep 2026 Black Forest trip, and uploading the packaged skill to claude.ai (Eyal's step). Nothing is planned for the app unless it's revisited.
+- **Previous app work:** (2026-07-22) generation moved to claude-opus-4-8 with a 300s cap (commit 7104d9c). Never judged on a real trip. User cleanup still open: remove the 6 old Supabase env vars from Vercel and delete the old Supabase project.
 - **Moved out of OneDrive (2026-11-25):** the project now lives in `~/ClaudeCode/trip-planner` on the Mac mini. The OneDrive folder, renamed "TRIP BUILDER (old copy - backup only)", is a backup only: never work in it.
 - **Open question:** Make the public GitHub repo private (more relevant once self-hosted)? Rebuild any of the 5 stubbed features (weather refresh, regenerate day, export-pdf route, cron) on the JSONB model, or drop them?
 
@@ -84,6 +87,10 @@ For the full list of completed features, see `FEATURES.md`.
 - *Nothing actively in progress.*
 
 ### Planned
+**Everything below is paused along with the app (2026-11-29).** Pick it up only if the app is revisited.
+
+**Family accounts with Google sign-in — PAUSED at 6 of 9 tasks**, unmerged on branch `feat/family-google-signin` (spec and plan in `docs/superpowers/`).
+
 **Move hosting to the Synology NAS — DEFERRED 2026-07-22, not cancelled** (~half a day, nothing started). Its main driver is gone; see DECISIONS.md for what would trigger revisiting. Checklist kept below so it's ready if that happens. Copy the MedPulse pattern — the reference files are `MEDPULSE/MedPulse/docker-compose.yml`, its `Dockerfile`, and `.github/workflows/docker-build.yml`. Neon stays as the database; no data migration.
 - Add `output: 'standalone'` to `next.config.ts` (also shrinks the image — `.next` is currently 266 MB).
 - Set `trustHost: true` in the NextAuth config, or remove NextAuth entirely if Cloudflare Access replaces it — without this login fails behind the tunnel (see Gotchas).
