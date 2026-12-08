@@ -71,11 +71,15 @@ All four targets below are in the **project root**. Never edit the global `~/.cl
 
 ## Where we left off
 
-- **Last worked on:** (2026-11-29/30) Compared this app with the tour-guide skill for personal use, decided to move trip planning into the skill, and built the upgrade there (phone page, where to stay, mixed trips, must-see/optional stops, nearby finds, kid stories, richer profile, post-trip debrief). Work and tests live in the skill's own repo; this repo only holds the design, plan and decision.
-- **Next up (in the skill, not here):** a practice trip end to end, a debrief of the Sep 2026 Black Forest trip, and uploading the packaged skill to claude.ai (Eyal's step). Nothing is planned for the app unless it's revisited.
+- **Last worked on:** (2026-11-29 to 12-08) Compared this app with the tour-guide skill for personal use, decided to move trip planning into the skill, and built the upgrade there (phone page, where to stay, mixed trips, must-see/optional stops, nearby finds, kid stories, richer profile, post-trip debrief). Then ran its first debrief: the Sep 2026 Black Forest plan files are copied into the Trips folder, the trip's debrief is saved there, and the approved lessons plus the family's top interests are in the skill's traveler profile. The upload package (`tour-guide.skill`, Skills folder) is rebuilt to match. Work and tests live in the skill's own repo; this repo only holds the design, plan and decision.
+- **Next up (in the skill, not here):**
+  1. Phuket practice trip end to end in a fresh Claude Code session Eyal drives, plus the same trip in Trip Builder for a side-by-side. Not started (the proposal card expired).
+  2. After any fixes from it, Eyal uploads `tour-guide.skill` to claude.ai, replacing the old one. Until then claude.ai and the phone run the old version, and Claude Code lists two tour-guide skills; the one linked from `~/.claude/skills` is the new one.
+  3. Close out the build: give Eyal the 34 rulings and 5 deferred minors from the plan's ledger, then delete the ledger folder (`.superpowers/` in the skill).
+  - Nothing is planned for the app unless it's revisited.
 - **Previous app work:** (2026-07-22) generation moved to claude-opus-4-8 with a 300s cap (commit 7104d9c). Never judged on a real trip. User cleanup still open: remove the 6 old Supabase env vars from Vercel and delete the old Supabase project.
 - **Moved out of OneDrive (2026-11-25):** the project now lives in `~/ClaudeCode/trip-planner` on the Mac mini. The OneDrive folder, renamed "TRIP BUILDER (old copy - backup only)", is a backup only: never work in it.
-- **Open question:** Make the public GitHub repo private (more relevant once self-hosted)? Rebuild any of the 5 stubbed features (weather refresh, regenerate day, export-pdf route, cron) on the JSONB model, or drop them?
+- **Open questions:** Make the public GitHub repo private (more relevant once self-hosted)? Rebuild any of the 5 stubbed features (weather refresh, regenerate day, export-pdf route, cron) on the JSONB model, or drop them? Skill: should the profile say to skip elephant rides and animal shows (Thailand, animal welfare)?
 
 ---
 
